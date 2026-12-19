@@ -1,13 +1,8 @@
 # Implementation of 14 Segment Display in Python
 from collections import defaultdict
-
-SEGMENT_LENGTH = 0.1
-START_X = -0.9
-START_Y = 0.1
-LETTER_SPACING = 0.08
+import json
 
 # Function to turn on the correct segments for each letter
-
 def create_segments_for_letter(letter):
     segments = defaultdict(bool)
     if letter == "A":
@@ -202,92 +197,175 @@ def create_segments_for_letter(letter):
 
 # Function to print the segments for each letter
 
-def render_segments(all_word_segement):
-    for segments in all_word_segement:
+def render_segments(input_string_segments, start_x, start_y, color, segment_length, letter_spacing):
+    point_x = start_x
+    point_y = start_y
+
+    for segments in input_string_segments:
         # Layer 1: Top
-        if segments["top"] == True:
-            print(" --- ", end="")
+        if segments["top"]:
+            # Draw horizontal top line
+            commands.append(set_color(*BLACK))
+            commands.append(move(point_x, point_y))
+            commands.append(set_color(*color))
+            point_x += segment_length
+            commands.append(move(point_x, point_y))
+            commands.append(set_color(*BLACK))
         else:
-            print("     ", end="")
+            point_x += segment_length
+            commands.append(move(point_x, point_y))
 
-    print("")
+        # Add spacing between characters
+        point_x += letter_spacing
 
+    point_x = start_x
     # Layer 2: Upper walls and diagonals
-    for segments in all_word_segement:
-        if segments["left_upper"] == True:
-            print("|", end="")
-        else:
-            print(" ", end="")
+    for segments in input_string_segments:
+        if segments["left_upper"]:
+            # Draw vertical upper left line
+            commands.append(set_color(*BLACK))
+            commands.append(move(point_x, point_y))
+            commands.append(set_color(*color))
+            commands.append(move(point_x, point_y - segment_length))
+            commands.append(set_color(*BLACK))
 
-        if segments["diagonal_left_upper"] == True:
-            print("\\", end="")
-        else:
-            print(" ", end="")
+        if segments["diagonal_left_upper"]:
+            # Draw diagonal upper left line
+            commands.append(set_color(*BLACK))
+            commands.append(move(point_x, point_y))
+            commands.append(set_color(*color))
+            commands.append(move(point_x + segment_length * 0.5, point_y - segment_length))
+            commands.append(set_color(*BLACK))
 
-        if segments["center_upper"] == True:
-            print("|", end="")
-        else:
-            print(" ", end="")
+        if segments["center_upper"]:
+            # Draw vertical center upper left line
+            commands.append(set_color(*BLACK))
+            commands.append(move(point_x + segment_length * 0.5, point_y))
+            commands.append(set_color(*color))
+            commands.append(move(point_x + segment_length * 0.5, point_y - segment_length))
+            commands.append(set_color(*BLACK))
 
-        if segments["diagonal_right_upper"] == True:
-            print("/", end="")
-        else:
-            print(" ", end="")
+        if segments["diagonal_right_upper"]:
+            # Draw diagonal upper right line
+            commands.append(set_color(*BLACK))
+            commands.append(move(point_x + segment_length, point_y))
+            commands.append(set_color(*color))
+            commands.append(move(point_x + segment_length * 0.5, point_y - segment_length))
+            commands.append(set_color(*BLACK))
 
-        if segments["right_upper"] == True:
-            print("|", end="")
-        else:
-            print(" ", end="")
+        if segments["right_upper"]:
+            # Draw vertical upper right line
+            commands.append(set_color(*BLACK))
+            commands.append(move(point_x + segment_length, point_y))
+            commands.append(set_color(*color))
+            commands.append(move(point_x + segment_length, point_y - segment_length))
+            commands.append(set_color(*BLACK))
 
-    print("")
+        point_x += segment_length
+        point_x += letter_spacing
+
+    point_x = start_x
+    point_y -= segment_length
     # Layer 3: Middle crossbar
-    for segments in all_word_segement:
-        if segments["center_left"] == True:
-            print(" -", end="")
-        else:
-            print("  ", end="")
+    for segments in input_string_segments:
+        if segments["center_left"]:
+            # Draw horizontal center left line
+            commands.append(set_color(*BLACK))
+            commands.append(move(point_x, point_y))
+            commands.append(set_color(*color))
+            commands.append(move(point_x + segment_length * 0.5, point_y))
+            commands.append(set_color(*BLACK))
 
-        if segments["center_right"] == True:
-            print("-- ", end="")
-        else:
-            print("   ", end="")
+        if segments["center_right"]:
+            # Draw horizontal center right line
+            commands.append(set_color(*BLACK))
+            commands.append(move(point_x + segment_length * 0.5, point_y))
+            commands.append(set_color(*color))
+            commands.append(move(point_x + segment_length, point_y))
+            commands.append(set_color(*BLACK))
 
-    print("")
+        point_x += segment_length
+        point_x += letter_spacing
+
+    point_x = start_x
     # Layer 4: Lower walls and diagonals
-    for segments in all_word_segement:
-        if segments["left_lower"] == True:
-            print("|", end="")
-        else:
-            print(" ", end="")
+    for segments in input_string_segments:
+        if segments["left_lower"]:
+            # Draw vertical lower left line
+            commands.append(set_color(*BLACK))
+            commands.append(move(point_x, point_y))
+            commands.append(set_color(*color))
+            commands.append(move(point_x, point_y - segment_length))
+            commands.append(set_color(*BLACK))
 
-        if segments["diagonal_left_lower"] == True:
-            print("/", end="")
-        else:
-            print(" ", end="")
+        if segments["diagonal_left_lower"]:
+            # Draw diagonal lower left line
+            commands.append(set_color(*BLACK))
+            commands.append(move(point_x + segment_length * 0.5, point_y))
+            commands.append(set_color(*color))
+            commands.append(move(point_x, point_y - segment_length))
+            commands.append(set_color(*BLACK))
 
-        if segments["center_lower"] == True:
-            print("|", end="")
-        else:
-            print(" ", end="")
+        if segments["center_lower"]:
+            # Draw vertical lower center line
+            commands.append(set_color(*BLACK))
+            commands.append(move(point_x + segment_length * 0.5, point_y))
+            commands.append(set_color(*color))
+            commands.append(move(point_x + segment_length * 0.5, point_y - segment_length))
+            commands.append(set_color(*BLACK))
 
         if segments["diagonal_right_lower"] == True:
-            print("\\", end="")
-        else:
-            print(" ", end="")
+            # Draw diagonal lower right line
+            commands.append(set_color(*BLACK))
+            commands.append(move(point_x + segment_length * 0.5, point_y))
+            commands.append(set_color(*color))
+            commands.append(move(point_x + segment_length, point_y - segment_length))
+            commands.append(set_color(*BLACK))
 
         if segments["right_lower"] == True:
-            print("|", end="")
-        else:
-            print(" ", end="")
+            # Draw vertical lower right line
+            commands.append(set_color(*BLACK))
+            commands.append(move(point_x + segment_length, point_y))
+            commands.append(set_color(*color))
+            commands.append(move(point_x + segment_length, point_y - segment_length))
+            commands.append(set_color(*BLACK))
 
-    print("")
+        point_x += segment_length
+        point_x += letter_spacing
+
+    point_x = start_x
+    point_y -= segment_length
     # Layer 5: Down
-    for segments in all_word_segement:
-        if segments["bottom"] == True:
-            print(" --- ", end="")
-        else:
-            print("     ", end="")
+    for segments in input_string_segments:
+        if segments["bottom"]:
+            # Draw horizontal bottom line
+            commands.append(set_color(*BLACK))
+            commands.append(move(point_x, point_y))
+            commands.append(set_color(*color))
+            commands.append(move(point_x + segment_length, point_y))
+            commands.append(set_color(*BLACK))
+        point_x += segment_length
+        point_x += letter_spacing
 
+# Function to create a dictionary of segments for each letter
+
+# To add the segments for each letter in the input word and print them horizontally
+
+SEGMENT_LENGTH = 0.1
+START_X = -0.9
+START_Y = 0
+LETTER_SPACING = 0.08
+
+COLOR = (255, 255, 255)
+BLACK = (0, 0, 0)
+
+
+def move(x, y):
+    return {"op": "move", "x": round(x, 4), "y": round(y, 4), "z": 0}
+
+
+def set_color(r, g, b):
+    return {"op": "set_color", "r": r, "g": g, "b": b}
 
 # Input from the user
 
@@ -296,25 +374,21 @@ input_string = input("Enter any Word: ")
 # Convert the input string to uppercase
 input_string_uppercase = input_string.upper()
 
-# Function to create a dictionary of segments for each letter
-
-# To add the segments for each letter in the input word and print them horizontally
-
 input_string_segments = []
 
-point_x = START_X
-point_y = START_Y
-
-input_string = ""
 for character in input_string_uppercase:
-
-    # Call the function to create a dictionary of segments for each letter
-
     # Turn on the correct segments for the chosen letter
     letter_segments = create_segments_for_letter(character)
 
     # Store the True segments to print it horizontally
     input_string_segments.append(letter_segments)
 
-# Print the letter to the terminal
-render_segments(input_string_segments)
+commands = []
+
+# Render segments as move/set_color commands, and add to list of commands
+render_segments(input_string_segments, START_X, START_Y, COLOR, SEGMENT_LENGTH, LETTER_SPACING)
+
+print(f"Number of commands: {len(commands)}")
+
+with open("14-segment.json", "w") as f:
+    json.dump({"name": "14-segment text", "commands": commands}, f, indent=2)
