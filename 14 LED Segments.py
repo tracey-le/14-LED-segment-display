@@ -1,336 +1,320 @@
 # Implementation of 14 Segment Display in Python
-# Input from the user
+from collections import defaultdict
 
-ch = input("Enter any Word: ")
-#Convert the input string to uppercase
-Ch_upper=ch.upper()
-Ch_len=len(Ch_upper)
-
-# Function to create a dictionary of segments for each letter
-
-def my_variable():
-    segments = {
-        "top": False,
-        "lt": False,
-        "dlt": False,
-        "ct": False,
-        "drt": False,
-        "rt": False,
-        "cl": False,
-        "cr": False,
-        "ld": False,
-        "dld": False, 
-        "cd": False,
-        "drd": False,
-        "rd": False,
-        "down": False
-    }
-    return segments
-
+SEGMENT_LENGTH = 0.1
+START_X = -0.9
+START_Y = 0.1
+LETTER_SPACING = 0.08
 
 # Function to turn on the correct segments for each letter
 
-
-def my_letter(segments,letter):
+def create_segments_for_letter(letter):
+    segments = defaultdict(bool)
     if letter == "A":
         segments["top"] = True
-        segments["rt"] = True
-        segments["rd"] = True
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["cl"] = True
-        segments["cr"] = True
-    
+        segments["right_upper"] = True
+        segments["right_lower"] = True
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["center_left"] = True
+        segments["center_right"] = True
+
     elif letter == "B":
         segments["top"] = True
-        segments["down"] = True
-        segments["rt"] = True
-        segments["rd"] = True
-        segments["ct"] = True
-        segments["cd"] = True
-        segments["cr"] = True
-    
+        segments["bottom"] = True
+        segments["right_upper"] = True
+        segments["right_lower"] = True
+        segments["center_upper"] = True
+        segments["center_lower"] = True
+        segments["center_right"] = True
+
     elif letter == "C":
         segments["top"] = True
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["down"] = True
-        
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["bottom"] = True
+
     elif letter == "D":
         segments["top"] = True
-        segments["down"] = True
-        segments["rt"] = True
-        segments["rd"] = True
-        segments["ct"] = True
-        segments["cd"] = True
-        
+        segments["bottom"] = True
+        segments["right_upper"] = True
+        segments["right_lower"] = True
+        segments["center_upper"] = True
+        segments["center_lower"] = True
+
     elif letter == "E":
         segments["top"] = True
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["down"] = True
-        segments["cl"] = True
-        segments["cr"] = True
-        
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["bottom"] = True
+        segments["center_left"] = True
+        segments["center_right"] = True
+
     elif letter == "F":
         segments["top"] = True
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["cl"] = True
-        segments["cr"] = True
-        
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["center_left"] = True
+        segments["center_right"] = True
+
     elif letter == "G":
         segments["top"] = True
-        segments["down"] = True
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["rd"] = True
-        segments["cr"] = True
-        
+        segments["bottom"] = True
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["right_lower"] = True
+        segments["center_right"] = True
+
     elif letter == "H":
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["rt"] = True
-        segments["rd"] = True
-        segments["cr"] = True
-        segments["cl"] = True
-        
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["right_upper"] = True
+        segments["right_lower"] = True
+        segments["center_right"] = True
+        segments["center_left"] = True
+
     elif letter == "I":
         segments["top"] = True
-        segments["down"] = True
-        segments["ct"] = True
-        segments["cd"] = True
+        segments["bottom"] = True
+        segments["center_upper"] = True
+        segments["center_lower"] = True
 
     elif letter == "J":
-        segments["down"] = True
-        segments["rt"] = True
-        segments["rd"] = True
-        segments["ld"] = True
-        
+        segments["bottom"] = True
+        segments["right_upper"] = True
+        segments["right_lower"] = True
+        segments["left_lower"] = True
+
     elif letter == "K":
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["cl"] = True
-        segments["drt"] = True
-        segments["drd"] = True
-        
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["center_left"] = True
+        segments["diagonal_right_upper"] = True
+        segments["diagonal_right_lower"] = True
+
     elif letter == "L":
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["down"] = True
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["bottom"] = True
 
     elif letter == "M":
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["rt"] = True
-        segments["rd"] = True
-        segments["drt"] = True
-        segments["dlt"] = True
-        
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["right_upper"] = True
+        segments["right_lower"] = True
+        segments["diagonal_right_upper"] = True
+        segments["diagonal_left_upper"] = True
+
     elif letter == "N":
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["rt"] = True
-        segments["rd"] = True
-        segments["dlt"] = True
-        segments["drd"] = True
-        
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["right_upper"] = True
+        segments["right_lower"] = True
+        segments["diagonal_left_upper"] = True
+        segments["diagonal_right_lower"] = True
+
     elif letter == "O":
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["rt"] = True
-        segments["rd"] = True
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["right_upper"] = True
+        segments["right_lower"] = True
         segments["top"] = True
-        segments["down"] = True
+        segments["bottom"] = True
 
     elif letter == "P":
-        segments["lt"] = True
-        segments["rt"] = True
-        segments["ld"] = True
-        segments["cl"] = True
-        segments["cr"] = True
-        segments["top"] = True        
+        segments["left_upper"] = True
+        segments["right_upper"] = True
+        segments["left_lower"] = True
+        segments["center_left"] = True
+        segments["center_right"] = True
+        segments["top"] = True
 
     elif letter == "Q":
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["rt"] = True
-        segments["drd"] = True
-        segments["rd"] = True
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["right_upper"] = True
+        segments["diagonal_right_lower"] = True
+        segments["right_lower"] = True
         segments["top"] = True
-        segments["down"] = True
-        
+        segments["bottom"] = True
+
     elif letter == "R":
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["rt"] = True
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["right_upper"] = True
         segments["top"] = True
-        segments["drd"] = True
-        segments["cr"] = True
-        
+        segments["diagonal_right_lower"] = True
+        segments["center_right"] = True
+
     elif letter == "S":
         segments["top"] = True
-        segments["down"] = True
-        segments["cr"] = True
-        segments["cl"] = True
-        segments["lt"] = True
-        segments["rd"] = True
-        
+        segments["bottom"] = True
+        segments["center_right"] = True
+        segments["center_left"] = True
+        segments["left_upper"] = True
+        segments["right_lower"] = True
+
     elif letter == "T":
         segments["top"] = True
-        segments["cd"] = True
-        segments["ct"] = True
-        
+        segments["center_lower"] = True
+        segments["center_upper"] = True
+
     elif letter == "U":
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["rt"] = True
-        segments["rd"] = True
-        segments["down"] = True
-        
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["right_upper"] = True
+        segments["right_lower"] = True
+        segments["bottom"] = True
+
     elif letter == "V":
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["drt"] = True
-        segments["dld"] = True
-        
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["diagonal_right_upper"] = True
+        segments["diagonal_left_lower"] = True
+
     elif letter == "W":
-        segments["lt"] = True
-        segments["ld"] = True
-        segments["rd"] = True
-        segments["rt"] = True
-        segments["drd"] = True
-        segments["dld"] = True
-        
+        segments["left_upper"] = True
+        segments["left_lower"] = True
+        segments["right_lower"] = True
+        segments["right_upper"] = True
+        segments["diagonal_right_lower"] = True
+        segments["diagonal_left_lower"] = True
+
     elif letter == "X":
-        segments["dlt"] = True
-        segments["dld"] = True
-        segments["drt"] = True
-        segments["drd"] = True
-        
+        segments["diagonal_left_upper"] = True
+        segments["diagonal_left_lower"] = True
+        segments["diagonal_right_upper"] = True
+        segments["diagonal_right_lower"] = True
+
     elif letter == "Y":
-        segments["cd"] = True
-        segments["dlt"] = True
-        segments["drt"] = True
+        segments["center_lower"] = True
+        segments["diagonal_left_upper"] = True
+        segments["diagonal_right_upper"] = True
 
     elif letter == "Z":
         segments["top"] = True
-        segments["down"] = True
-        segments["drt"] = True
-        segments["dld"] = True
-        
-    return ch
+        segments["bottom"] = True
+        segments["diagonal_right_upper"] = True
+        segments["diagonal_left_lower"] = True
+
+    return segments
+
 
 # Function to print the segments for each letter
 
-
-def mys(all_word_segement):
-    
+def render_segments(all_word_segement):
     for segments in all_word_segement:
-    # Layer 1: Top
+        # Layer 1: Top
         if segments["top"] == True:
-            print(" --- ",end="")
+            print(" --- ", end="")
         else:
-            print("     ",end="")
-        
+            print("     ", end="")
+
     print("")
-    
-        
+
     # Layer 2: Upper walls and diagonals
     for segments in all_word_segement:
-        if segments["lt"] == True:
+        if segments["left_upper"] == True:
             print("|", end="")
         else:
             print(" ", end="")
-        
-        if segments["dlt"] == True:
+
+        if segments["diagonal_left_upper"] == True:
             print("\\", end="")
         else:
             print(" ", end="")
-        
-        if segments["ct"] == True:
+
+        if segments["center_upper"] == True:
             print("|", end="")
         else:
             print(" ", end="")
-        
-        if segments["drt"] == True:
+
+        if segments["diagonal_right_upper"] == True:
             print("/", end="")
         else:
-            print(" ", end="")    
-        
-        if segments["rt"] == True:
-            print("|",end="")
+            print(" ", end="")
+
+        if segments["right_upper"] == True:
+            print("|", end="")
         else:
-            print(" ",end="")
-        
-    
+            print(" ", end="")
+
     print("")
     # Layer 3: Middle crossbar
-    for segments  in all_word_segement:
-        if segments["cl"] == True:
+    for segments in all_word_segement:
+        if segments["center_left"] == True:
             print(" -", end="")
         else:
             print("  ", end="")
-        
-        if segments["cr"] == True:
-            print("-- ",end="")
+
+        if segments["center_right"] == True:
+            print("-- ", end="")
         else:
-            print("   ",end="")
-        
-        
+            print("   ", end="")
+
     print("")
     # Layer 4: Lower walls and diagonals
     for segments in all_word_segement:
-        if segments["ld"] == True:
+        if segments["left_lower"] == True:
             print("|", end="")
         else:
             print(" ", end="")
-        
-        if segments["dld"] == True:
+
+        if segments["diagonal_left_lower"] == True:
             print("/", end="")
         else:
             print(" ", end="")
-        
-        if segments["cd"] == True:
+
+        if segments["center_lower"] == True:
             print("|", end="")
         else:
             print(" ", end="")
-        
-        if segments["drd"] == True:
+
+        if segments["diagonal_right_lower"] == True:
             print("\\", end="")
         else:
             print(" ", end="")
-        
-        if segments["rd"] == True:
-            print("|",end="")
+
+        if segments["right_lower"] == True:
+            print("|", end="")
         else:
-            print(" ",end="")
-        
-        
-    print("")    
+            print(" ", end="")
+
+    print("")
     # Layer 5: Down
     for segments in all_word_segement:
-        if segments["down"] == True:
-            print(" --- ",end="")
+        if segments["bottom"] == True:
+            print(" --- ", end="")
         else:
-            print("     ",end="")
+            print("     ", end="")
+
+
+# Input from the user
+
+input_string = input("Enter any Word: ")
+# input_string = "hello world"
+# Convert the input string to uppercase
+input_string_uppercase = input_string.upper()
+
+# Function to create a dictionary of segments for each letter
 
 # To add the segments for each letter in the input word and print them horizontally
 
-all_word_segement=[]
+input_string_segments = []
 
-ch=""
-for i in range(Ch_len):
-    ch_=Ch_upper[i]
-    
-# Call the function to create a dictionary of segments for each letter
-    SEGMENTS = my_variable()
+point_x = START_X
+point_y = START_Y
 
-# Turn on the correct segments for the chosen letter
-    my_letter(SEGMENTS,ch_)
+input_string = ""
+for character in input_string_uppercase:
 
-# Store the True segments to print it horizontally
-    all_word_segement.append(SEGMENTS)
+    # Call the function to create a dictionary of segments for each letter
 
-#Print the letter to the terminal
-mys(all_word_segement)
+    # Turn on the correct segments for the chosen letter
+    letter_segments = create_segments_for_letter(character)
+
+    # Store the True segments to print it horizontally
+    input_string_segments.append(letter_segments)
+
+# Print the letter to the terminal
+render_segments(input_string_segments)
