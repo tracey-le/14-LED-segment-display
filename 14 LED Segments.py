@@ -1,4 +1,6 @@
 # Implementation of 14 Segment Display in Python
+# based on https://github.com/haroonahmadg/14-LED-segment-display
+
 from collections import defaultdict
 import json
 
